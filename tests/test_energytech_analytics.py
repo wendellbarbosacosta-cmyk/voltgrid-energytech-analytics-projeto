@@ -5,13 +5,15 @@ Coverage: Data generation integrity, mathematical models, vectorized feature eng
 executive KPI calculations, and strategic business question resolutions.
 """
 
-import sys
 import os
+from pathlib import Path
+import sys
 import pytest
 import pandas as pd
 import numpy as np
 
-# Ensure root directory is importable
+# Ensure module directory and root directory are importable
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from pipeline_energytech_analytics import (
@@ -22,6 +24,7 @@ from pipeline_energytech_analytics import (
     responder_pergunta_1,
     responder_pergunta_2,
     responder_pergunta_3,
+    export_visual_reports,
 )
 
 
@@ -210,3 +213,14 @@ def test_responder_pergunta_3_bess_arbitrage(processed_dataset, energy_config):
     assert res_p3["investimento_capex_bess_rs"] > 0
     # Payback should be realistic for utility-scale BESS (< 12 years)
     assert 0 < res_p3["payback_simples_anos"] < 12.0
+
+
+def test_export_visual_reports(tmp_path: Path, processed_dataset: pd.DataFrame):
+    """Verify visual reports generation (300 DPI PNG charts + Plotly HTML)."""
+    export_visual_reports(processed_dataset, output_dir=tmp_path)
+    png1 = tmp_path / "01_curtailment_por_regiao_e_fonte.png"
+    png2 = tmp_path / "02_ebitda_vs_perdas_energia.png"
+    html = tmp_path / "painel_energia_interativo.html"
+    assert png1.exists() and png1.stat().st_size > 10_000
+    assert png2.exists() and png2.stat().st_size > 10_000
+    assert html.exists() and html.stat().st_size > 10_000

@@ -3,27 +3,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# C extensions
-*.so
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-
 # Virtual environments
 venv/
 .venv/
@@ -34,8 +13,6 @@ env/
 .pytest_cache/
 .coverage
 htmlcov/
-.tox/
-.nox/
 
 # IDEs and Editors
 .vscode/
@@ -46,16 +23,24 @@ htmlcov/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
-# Environment variables & secrets
+# Environment variables, credentials & raw dumps
 .env
+.env.*
 *.env.local
+*.pem
+*.key
+secrets.json
+credentials.json
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.sqlite
+*.db
+*_temp.csv
+*_raw_dump.csv
 
 # Operating System temporary files
 .DS_Store
 Thumbs.db
-
-# Heavy data exports & logs (Keep repository clean)
-relatorios_energia/*.png
-relatorios_energia/*.pdf
-graficos/*.png
 *.log
