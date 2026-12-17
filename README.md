@@ -190,13 +190,11 @@ pytest tests/ -v
 
 ---
 
-## 👨‍💻 Autor & Responsável Técnico
+## Autor
 
 **Wendell Barbosa Costa**  
-*Tech Lead & Senior Data Analytics*  
-GitHub: [@wendellbarbosacosta-cmyk](https://github.com/wendellbarbosacosta-cmyk)  
-Especialidade: Engenharia de Dados, Analytics Financeiro & Modelagem Energética
-
+Data Analyst  
+GitHub: [@wendellbarbosacosta-cmyk](https://github.com/wendellbarbosacosta-cmyk)
 ---
 
 ## 📅 Auditoria e Certificação Técnica
